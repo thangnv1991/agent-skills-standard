@@ -1,29 +1,39 @@
 ---
-name: Flutter GoRouter Navigation
-description: Typed routes, route state, and redirection using go_router.
+name: Flutter Navigation Manager (GoRouter Focus)
+description: Routing strategy management with focus on GoRouter, but supporting AutoRoute, Navigator 2.0, and GetX choices.
 metadata:
-  labels: [navigation, go-router, routing]
+  labels: [navigation, go-router, routing, router, getx, navigator]
   triggers:
-    files: ['**/router.dart', '**/app_router.dart']
-    keywords: [GoRouter, GoRoute, StatefulShellRoute, redirection, typed-routes]
+    files: ['**/router.dart', '**/app_router.dart', '**/routes.dart', 'main.dart']
+    keywords: [GoRouter, GoRoute, router, navigation, route, Navigator, GetX, AutoRoute]
 ---
 
-# GoRouter Navigation
+# Flutter Navigation Strategy
 
-## **Priority: P0 (CRITICAL)**
+## **CRITICAL PROTOCOL**
+
+**Before starting any UI implementation or navigation setup, you MUST:**
+1.  **ASK** the user which routing solution they prefer for this feature/project:
+    *   **AutoRoute** (Typed, Code-gen)
+    *   **GoRouter** (Declarative, Official support)
+    *   **Navigator 2.0** (Low-level, Declarative)
+    *   **GetX** (Simple, Context-less)
+2.  **Proceed** with the implementation guidelines for the selected router.
+
+---
+
+## Option 1: GoRouter (Detailed)
 
 Type-safe deep linking and routing system using `go_router` and `go_router_builder`.
 
-## Structure
-
+### Structure
 ```text
 core/router/
 ├── app_router.dart # Router configuration
 └── routes.dart # Typed route definitions (GoRouteData)
 ```
 
-## Implementation Guidelines
-
+### Implementation Guidelines
 - **Typed Routes**: Always use `GoRouteData` from `go_router_builder`. Never use raw path strings.
 - **Root Router**: One global `GoRouter` instance registered in DI.
 - **Sub-Routes**: Nest related routes using `TypedGoRoute` and children lists.
@@ -32,8 +42,7 @@ core/router/
 - **Transitions**: Define standard transitions (Fade, Slide) in `buildPage`.
 - **Navigation**: Use `MyRoute().go(context)` or `MyRoute().push(context)`.
 
-## Code
-
+### Code Example
 ```dart
 // Route Definition
 @TypedGoRoute<HomeRoute>(path: '/')
@@ -51,6 +60,33 @@ final router = GoRouter(
   },
 );
 ```
+
+---
+
+## Option 2: AutoRoute
+
+Type-safe routing system with code generation using `auto_route`.
+- Use `@RoutePage`, `@AutoRouterConfig`.
+- Use generated route classes (e.g., `HomeRoute()`).
+- See `auto-route-navigation` skill for full details.
+
+---
+
+## Option 3: Navigator 2.0 (Raw API)
+
+Low-level declarative API.
+- Implement `RouterDelegate` and `RouteInformationParser`.
+- Complex; prefer packages unless necessary.
+
+---
+
+## Option 4: GetX
+
+Simple, context-less navigation.
+- Use `GetMaterialApp`.
+- `Get.to()`, `Get.off()`, `Get.toNamed()`.
+
+---
 
 ## Related Topics
 
